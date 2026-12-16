@@ -1,0 +1,28 @@
+{
+  "name": "@agentprismform/render-miniapp",
+  "version": "2.6.0",
+  "description": "[Official Renderer · WeChat Miniapp] One-package native WXML/WXSS renderer (auto-selected by @agentprismform/agent-plugin for Miniapp repos)",
+  "main": "src/index.js",
+  "files": [
+    "src"
+  ],
+  "keywords": [
+    "wechat-miniapp",
+    "miniprogram",
+    "form-renderer"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/Wangjian-damon/AgentPrismForm-Renderers#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wangjian-damon/AgentPrismForm-Renderers.git",
+    "directory": "packages/render-miniapp"
+  },
+  "bugs": {
+    "url": "https://github.com/Wangjian-damon/AgentPrismForm-Renderers/issues"
+  },
+  "dependencies": {
+    "@agentprismform/core": "^2.6.0",
+    "@agentprismform/render": "^2.6.0"
+  }
+}

@@ -1,0 +1,58 @@
+name: Publish Renderer Packages to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run npm publish --dry-run without publishing'
+        required: false
+        default: 'true'
+      only:
+        description: 'Optional comma/space-separated package folder names (e.g. render-vue,render-web)'
+        required: false
+        default: ''
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: 'https://registry.npmjs.org'
+      - name: Publish @agentprismform/render* packages in dependency order
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'true' }}
+          ONLY_PKGS: ${{ github.event.inputs.only || '' }}
+        run: |
+          set -euo pipefail
+          if [ "$DRY_RUN" != "true" ] && [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "Missing NPM_TOKEN secret."
+            exit 1
+          fi
+          ALL_ORDER=(render-task render render-ui render-vue render-web render-miniapp)
+          if [ -n "${ONLY_PKGS// /}" ]; then
+            IFS=', ' read -r -a ORDER <<< "$ONLY_PKGS"
+          else
+            ORDER=("${ALL_ORDER[@]}")
+          fi
+          for pkg in "${ORDER[@]}"; do
+            [ -n "$pkg" ] || continue
+            PKG_NAME="$(node -e "console.log(require('./packages/' + process.argv[1] + '/package.json').name)" "$pkg")"
+            PKG_VER="$(node -e "console.log(require('./packages/' + process.argv[1] + '/package.json').version)" "$pkg")"
+            echo "=== Publishing packages/$pkg (${PKG_NAME}@${PKG_VER}) ==="
+            if [ "$DRY_RUN" = "true" ]; then
+              npm publish "./packages/$pkg" --access public --dry-run
+            else
+              if npm view "${PKG_NAME}@${PKG_VER}" version --registry=https://registry.npmjs.org >/dev/null 2>&1; then
+                echo "Skipping ${PKG_NAME}@${PKG_VER}: already published on npmjs"
+                continue
+              fi
+              npm publish "./packages/$pkg" --access public --provenance
+            fi
+          done
