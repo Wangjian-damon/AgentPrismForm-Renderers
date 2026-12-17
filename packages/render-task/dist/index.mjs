@@ -1,57 +1,57 @@
-// output/oss-release/agentprismform-renderers-2.7.0/packages/render-task/src/types.ts
+// output/oss-release/agentprismform-renderers-2.8.0/packages/render-task/src/types.ts
 var TASK_CATEGORIES = {
   TASKS: "TASKS",
   CUSTOMER_TASK: "CUSTOMER_TASK",
   INLINE: "inline"
 };
 
-// output/oss-release/agentprismform-renderers-2.7.0/packages/render-task/src/registry.ts
+// output/oss-release/agentprismform-renderers-2.8.0/packages/render-task/src/registry.ts
 var SUB_FORM_PAGE = "/pages/dynamic-form/sub-form";
-var WEBVIEW_PAGE = "/packageSub/pages/web/web";
+var WEBVIEW_PAGE = "/pages/forms/webview";
 var navigateTasks = {
   signature: {
     jumpMode: "navigate",
-    page: "/packageSub/pages/auth/signature",
+    page: "/pages/forms/tasks/signature",
     callbackKey: "signatureData",
     category: "TASKS",
     uiCategory: "native"
   },
   map: {
     jumpMode: "navigate",
-    page: "/packageSub/pages/auth/map",
+    page: "/pages/forms/tasks/map",
     callbackKey: "selectMapItem",
     category: "TASKS",
     uiCategory: "native"
   },
   checkCard: {
     jumpMode: "navigate",
-    page: "/packageSub/pages/bank-card/bind?fromTaxLink=true",
+    page: "/pages/forms/tasks/card-verify",
     callbackKey: "checkCardData",
     category: "TASKS",
     uiCategory: "native"
   },
-  wxBill: {
+  wallet_bill: {
     jumpMode: "navigate",
-    page: "/packageCoBorrow/pages/increase-quota/wechat-credit",
+    page: "/pages/forms/tasks/wallet-bill",
     callbackKey: "wxbillRecordId",
     category: "TASKS",
     uiCategory: "native"
   },
   signDoc: {
     jumpMode: "navigate",
-    page: "/packageThird/pages/todo/signAndDoc?needCallBack=1",
+    page: "/pages/forms/tasks/sign-doc?needCallBack=1",
     callbackKey: "hasSignDoc",
     category: "TASKS",
     uiCategory: "native"
   },
   auth_contract: {
     jumpMode: "navigate",
-    page: "/packageThird/pages/todo-sign/sign",
+    page: "/pages/forms/tasks/auth-contract",
     callbackKey: "auth_contract",
     category: "TASKS",
     uiCategory: "native"
   },
-  xinge_authorize: {
+  external_msg_auth: {
     jumpMode: "navigate",
     callbackKey: "xinge_auth_data",
     category: "TASKS",
@@ -102,15 +102,15 @@ var webviewTasks = {
     category: "TASKS",
     uiCategory: "h5"
   },
-  standard_tianxun_paas_auth: {
+  external_paas_auth: {
     jumpMode: "webview",
     page: WEBVIEW_PAGE,
     category: "TASKS",
     uiCategory: "h5"
   },
-  tianxun_paas_auth: {
+  provider_paas_auth: {
     jumpMode: "webview",
-    callbackKey: "tianxun_paas_auth",
+    callbackKey: "provider_paas_auth",
     category: "TASKS",
     uiCategory: "h5"
   },
@@ -130,29 +130,29 @@ var inlineTasks = {
   },
   bank_bill_files: {
     jumpMode: "inline",
-    page: "/packageThird/pages/collect-bill/index",
+    page: "/pages/forms/tasks/collect-files",
     callbackKey: "collect_bill_data",
     category: "TASKS",
     uiCategory: "native"
   },
-  inqure_tax_administartion: {
+  tax_record_query: {
     jumpMode: "inline",
     category: "inline",
     uiCategory: "api"
   },
-  re_credit_living: {
+  liveness_check: {
     jumpMode: "inline",
     callbackKey: "reCreditLiving",
     category: "CUSTOMER_TASK",
     uiCategory: "customer"
   },
-  face_verify_sign: {
+  biometric_sign: {
     jumpMode: "inline",
     callbackKey: "creditApplyFaceSignResult",
     category: "CUSTOMER_TASK",
     uiCategory: "customer"
   },
-  navigate_h5_tax_copy: {
+  copy_auth_link: {
     jumpMode: "inline",
     category: "inline",
     uiCategory: "inline"
@@ -184,7 +184,7 @@ function isKnownTaskType(taskType) {
   return taskType in taskRegistry;
 }
 
-// output/oss-release/agentprismform-renderers-2.7.0/packages/render-task/src/renderer.ts
+// output/oss-release/agentprismform-renderers-2.8.0/packages/render-task/src/renderer.ts
 var _handlers = {};
 function setTaskHandlers(handlers) {
   _handlers = { ...handlers };
@@ -284,7 +284,7 @@ async function executeJump(jumpMode, url, ctx, handler, navigateFn, showActionSh
   }
 }
 
-// output/oss-release/agentprismform-renderers-2.7.0/packages/render-task/src/helpers.ts
+// output/oss-release/agentprismform-renderers-2.8.0/packages/render-task/src/helpers.ts
 function classifyTask(props) {
   const taskType = props?.taskType || "";
   const taskCategory = props?.taskCategory || "";
@@ -318,22 +318,22 @@ var TASK_TYPE_LABELS = {
   subForm: "\u5B50\u8868\u5355",
   taxLink: "\u7A0E\u52A1\u94FE\u63A5",
   h5_jump: "H5 \u8DF3\u8F6C",
-  standard_tianxun_paas_auth: "\u5929\u8BAF\u6388\u6743",
-  tianxun_paas_auth: "\u5929\u8BAF\u6388\u6743",
+  external_paas_auth: "\u7B2C\u4E09\u65B9\u670D\u52A1\u6388\u6743",
+  provider_paas_auth: "\u7B2C\u4E09\u65B9\u670D\u52A1\u6388\u6743",
   signature: "\u624B\u5199\u7B7E\u540D",
   map: "\u5730\u56FE\u9009\u70B9",
   checkCard: "\u7ED1\u5361\u9A8C\u5361",
-  wxBill: "\u5FAE\u4FE1\u8D26\u5355",
+  wallet_bill: "\u5FAE\u4FE1\u8D26\u5355",
   signDoc: "\u7B7E\u7AE0\u7B7E\u7F72",
   auth_contract: "\u6388\u6743\u7B7E\u7F72",
   bank_bill_files: "\u6D41\u6C34\u91C7\u96C6",
-  xinge_authorize: "\u4FE1\u9E3D\u6388\u6743",
+  external_msg_auth: "\u6D88\u606F\u6388\u6743",
   business_agency: "\u4E1A\u52A1\u529E\u7406\u673A\u6784",
   company_seal: "\u516C\u53F8\u5370\u7AE0",
-  inqure_tax_administartion: "\u4E2A\u7A0E\u67E5\u8BE2",
-  re_credit_living: "\u6D3B\u4F53\u68C0\u6D4B",
-  face_verify_sign: "\u4EBA\u8138\u9A8C\u8BC1",
-  navigate_h5_tax_copy: "\u590D\u5236\u94FE\u63A5"
+  tax_record_query: "\u4E2A\u7A0E\u67E5\u8BE2",
+  liveness_check: "\u6D3B\u4F53\u68C0\u6D4B",
+  biometric_sign: "\u4EBA\u8138\u9A8C\u8BC1",
+  copy_auth_link: "\u590D\u5236\u94FE\u63A5"
 };
 var TASK_CATEGORY_LABELS = {
   TASKS: "\u5916\u8DF3\u4EFB\u52A1",

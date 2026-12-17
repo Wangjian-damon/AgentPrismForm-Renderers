@@ -19,7 +19,7 @@ Component({
     },
 
     getIcon: function () {
-      return this.getTaskType() === 'face_verify_sign' ? '👤' : '📷'
+      return this.getTaskType() === 'biometric_sign' ? '👤' : '📷'
     },
 
     hasCompleted: function () {

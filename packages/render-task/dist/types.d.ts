@@ -2,7 +2,7 @@
  * form-render-task 类型定义
  * 对标 docs/form-schema-design.md §3.10-3.12
  */
-export type TaskType = 'signature' | 'map' | 'checkCard' | 'wxBill' | 'signDoc' | 'auth_contract' | 'xinge_authorize' | 'contact_info' | 'business_info' | 'card_info_auth' | 'outside_authorize' | 'subForm' | 'taxLink' | 'standard_tianxun_paas_auth' | 'tianxun_paas_auth' | 'h5_jump' | 'business_agency' | 'inqure_tax_administartion' | 're_credit_living' | 'face_verify_sign' | 'navigate_h5_tax_copy' | 'bank_bill_files' | 'company_seal';
+export type TaskType = 'signature' | 'map' | 'checkCard' | 'wallet_bill' | 'signDoc' | 'auth_contract' | 'external_msg_auth' | 'contact_info' | 'business_info' | 'card_info_auth' | 'outside_authorize' | 'subForm' | 'taxLink' | 'external_paas_auth' | 'provider_paas_auth' | 'h5_jump' | 'business_agency' | 'tax_record_query' | 'liveness_check' | 'biometric_sign' | 'copy_auth_link' | 'bank_bill_files' | 'company_seal';
 export type TaskJumpMode = 'navigate' | 'subForm' | 'webview' | 'inline' | 'actionSheet';
 export interface TaskHandlerMeta {
     /** 行为模式 */

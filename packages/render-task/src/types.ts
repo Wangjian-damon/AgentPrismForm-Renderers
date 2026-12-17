@@ -12,10 +12,10 @@ export type TaskType =
   | 'signature'             // 手写签名
   | 'map'                   // 地图选点
   | 'checkCard'            // 绑卡验卡
-  | 'wxBill'               // 微信账单授权
+  | 'wallet_bill'               // 微信账单授权
   | 'signDoc'              // 签章/待办签署
   | 'auth_contract'        // 授权合同签署
-  | 'xinge_authorize'      // 信鸽授权签约
+  | 'external_msg_auth'      // 消息授权签约
   // subForm: 子表单
   | 'contact_info'         // 联系人信息
   | 'business_info'        // 经营信息
@@ -24,15 +24,15 @@ export type TaskType =
   | 'subForm'              // 动态子表单
   // webview: H5 WebView
   | 'taxLink'              // 税务授权
-  | 'standard_tianxun_paas_auth' // 标准天讯 PAAS
-  | 'tianxun_paas_auth'    // 天讯 PAAS
+  | 'external_paas_auth' // 标准天讯 PAAS
+  | 'provider_paas_auth'    // 天讯 PAAS
   | 'h5_jump'              // H5 通用跳转
   // inline: 内联处理
   | 'business_agency'      // 管户分配（API）
-  | 'inqure_tax_administartion' // 个税查询（API）
-  | 're_credit_living'     // 重授信活体（SDK）
-  | 'face_verify_sign'     // 人脸验证签名（SDK）
-  | 'navigate_h5_tax_copy' // H5 链接复制
+  | 'tax_record_query' // 个税查询（API）
+  | 'liveness_check'     // 重授信活体（SDK）
+  | 'biometric_sign'     // 人脸验证签名（SDK）
+  | 'copy_auth_link' // H5 链接复制
   | 'bank_bill_files'      // 银行流水采集
   // actionSheet
   | 'company_seal'         // 公司印章（ActionSheet 分流）

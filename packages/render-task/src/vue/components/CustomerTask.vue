@@ -14,7 +14,7 @@ function open() {
   const timer = setInterval(() => { progress.value += 20; if (progress.value >= 100) { clearInterval(timer); loading.value = false; completeTask(props.formCore, props.item.key, { score: Math.floor(Math.random() * 30) + 70, passed: true, _completed: true, _completedAt: new Date().toISOString() }) } }, 400)
 }
 const hasValue = computed(() => { const v = props.field?.value; return v && typeof v === 'object' && v._completed })
-const icon = computed(() => taskType.value === 'face_verify_sign' ? '👤' : '📷')
+const icon = computed(() => taskType.value === 'biometric_sign' ? '👤' : '📷')
 </script>
 
 <template>

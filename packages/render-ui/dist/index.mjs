@@ -1061,24 +1061,24 @@ const gl = /* @__PURE__ */ new Set(["address", "address5", "addressPinyin"]), yt
   business_agency: "业务办理机构",
   taxLink: "税务授权",
   taxLInk: "税务授权",
-  tianxun_paas_auth: "天讯授权",
-  standard_tianxun_paas_auth: "天讯授权",
-  re_credit_living: "活体检测",
-  face_verify_sign: "人脸核身签署",
+  provider_paas_auth: "第三方服务授权",
+  external_paas_auth: "第三方服务授权",
+  liveness_check: "活体检测",
+  biometric_sign: "人脸核身签署",
   company_seal: "公司印章",
   houseDataSource: "房产数据源授权",
   owner_list: "关联方信息",
-  navigate_h5_tax_copy: "复制税务链接",
-  inqure_tax_administartion: "税务查询",
+  copy_auth_link: "复制税务链接",
+  tax_record_query: "税务查询",
   h5_jump: "H5 跳转",
-  xinge_authorize: "信鸽授权",
+  external_msg_auth: "消息授权",
   business_info: "经营信息",
   contact_info: "联系人信息",
   card_info_auth: "身份证认证",
   outside_authorize: "外部授权",
   subForm: "子表单",
   checkCard: "绑卡验卡",
-  wxBill: "微信账单",
+  wallet_bill: "微信账单",
   signDoc: "签章签署",
   auth_contract: "授权签署",
   bank_bill_files: "流水采集",
@@ -1087,7 +1087,7 @@ const gl = /* @__PURE__ */ new Set(["address", "address5", "addressPinyin"]), yt
   Object.keys(yt).filter((e) => e !== "map")
 );
 function Kt(e) {
-  return e === "re_credit_living" || e === "face_verify_sign" ? "CUSTOMER_TASK" : e === "navigate_h5_tax_copy" ? "inline" : "TASKS";
+  return e === "liveness_check" || e === "biometric_sign" ? "CUSTOMER_TASK" : e === "copy_auth_link" ? "inline" : "TASKS";
 }
 function yl(e) {
   if (!e) return null;

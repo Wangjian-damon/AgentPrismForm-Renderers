@@ -4,52 +4,52 @@ exports.taskRegistry = exports.WEBVIEW_PAGE = exports.SUB_FORM_PAGE = void 0;
 exports.getTaskMeta = getTaskMeta;
 exports.isKnownTaskType = isKnownTaskType;
 exports.SUB_FORM_PAGE = '/pages/dynamic-form/sub-form';
-exports.WEBVIEW_PAGE = '/packageSub/pages/web/web';
+exports.WEBVIEW_PAGE = '/pages/forms/webview';
 // ─── navigate 模式（7 个） ────────────────────────────────────
 const navigateTasks = {
     signature: {
         jumpMode: 'navigate',
-        page: '/packageSub/pages/auth/signature',
+        page: '/pages/forms/tasks/signature',
         callbackKey: 'signatureData',
         category: 'TASKS',
         uiCategory: 'native',
     },
     map: {
         jumpMode: 'navigate',
-        page: '/packageSub/pages/auth/map',
+        page: '/pages/forms/tasks/map',
         callbackKey: 'selectMapItem',
         category: 'TASKS',
         uiCategory: 'native',
     },
     checkCard: {
         jumpMode: 'navigate',
-        page: '/packageSub/pages/bank-card/bind?fromTaxLink=true',
+        page: '/pages/forms/tasks/card-verify',
         callbackKey: 'checkCardData',
         category: 'TASKS',
         uiCategory: 'native',
     },
-    wxBill: {
+    wallet_bill: {
         jumpMode: 'navigate',
-        page: '/packageCoBorrow/pages/increase-quota/wechat-credit',
+        page: '/pages/forms/tasks/wallet-bill',
         callbackKey: 'wxbillRecordId',
         category: 'TASKS',
         uiCategory: 'native',
     },
     signDoc: {
         jumpMode: 'navigate',
-        page: '/packageThird/pages/todo/signAndDoc?needCallBack=1',
+        page: '/pages/forms/tasks/sign-doc?needCallBack=1',
         callbackKey: 'hasSignDoc',
         category: 'TASKS',
         uiCategory: 'native',
     },
     auth_contract: {
         jumpMode: 'navigate',
-        page: '/packageThird/pages/todo-sign/sign',
+        page: '/pages/forms/tasks/auth-contract',
         callbackKey: 'auth_contract',
         category: 'TASKS',
         uiCategory: 'native',
     },
-    xinge_authorize: {
+    external_msg_auth: {
         jumpMode: 'navigate',
         callbackKey: 'xinge_auth_data',
         category: 'TASKS',
@@ -102,15 +102,15 @@ const webviewTasks = {
         category: 'TASKS',
         uiCategory: 'h5',
     },
-    standard_tianxun_paas_auth: {
+    external_paas_auth: {
         jumpMode: 'webview',
         page: exports.WEBVIEW_PAGE,
         category: 'TASKS',
         uiCategory: 'h5',
     },
-    tianxun_paas_auth: {
+    provider_paas_auth: {
         jumpMode: 'webview',
-        callbackKey: 'tianxun_paas_auth',
+        callbackKey: 'provider_paas_auth',
         category: 'TASKS',
         uiCategory: 'h5',
     },
@@ -131,29 +131,29 @@ const inlineTasks = {
     },
     bank_bill_files: {
         jumpMode: 'inline',
-        page: '/packageThird/pages/collect-bill/index',
+        page: '/pages/forms/tasks/collect-files',
         callbackKey: 'collect_bill_data',
         category: 'TASKS',
         uiCategory: 'native',
     },
-    inqure_tax_administartion: {
+    tax_record_query: {
         jumpMode: 'inline',
         category: 'inline',
         uiCategory: 'api',
     },
-    re_credit_living: {
+    liveness_check: {
         jumpMode: 'inline',
         callbackKey: 'reCreditLiving',
         category: 'CUSTOMER_TASK',
         uiCategory: 'customer',
     },
-    face_verify_sign: {
+    biometric_sign: {
         jumpMode: 'inline',
         callbackKey: 'creditApplyFaceSignResult',
         category: 'CUSTOMER_TASK',
         uiCategory: 'customer',
     },
-    navigate_h5_tax_copy: {
+    copy_auth_link: {
         jumpMode: 'inline',
         category: 'inline',
         uiCategory: 'inline',

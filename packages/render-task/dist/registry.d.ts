@@ -4,7 +4,7 @@
  */
 import type { TaskHandlerMeta } from './types';
 export declare const SUB_FORM_PAGE = "/pages/dynamic-form/sub-form";
-export declare const WEBVIEW_PAGE = "/packageSub/pages/web/web";
+export declare const WEBVIEW_PAGE = "/pages/forms/webview";
 export declare const taskRegistry: Record<string, TaskHandlerMeta>;
 /** 获取指定 taskType 的元数据 */
 export declare function getTaskMeta(taskType: string): TaskHandlerMeta | undefined;

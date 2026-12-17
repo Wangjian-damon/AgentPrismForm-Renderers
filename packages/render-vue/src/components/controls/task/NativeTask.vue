@@ -3,7 +3,7 @@
  * 原生页面 Task
  * - signature → Canvas 签名板
  * - map → 地图占位
- * - 其余 → 模拟确认弹窗（checkCard, wxBill, signDoc, auth_contract, bank_bill_files, xinge_authorize）
+ * - 其余 → 模拟确认弹窗（checkCard, wallet_bill, signDoc, auth_contract, bank_bill_files, external_msg_auth）
  */
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import type { FormItem } from '@agentprismform/core'

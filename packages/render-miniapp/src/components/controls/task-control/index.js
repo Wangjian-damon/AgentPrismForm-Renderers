@@ -1,10 +1,10 @@
 // ─── classify（内联，避免小程序 npm 包路径解析问题） ───────
 var SUB_FORM_TYPES = ['contact_info','business_info','card_info_auth','outside_authorize','subForm']
-var H5_JUMP_TYPES = ['taxLink','h5_jump','standard_tianxun_paas_auth','tianxun_paas_auth']
-var API_TYPES = ['business_agency','company_seal','inqure_tax_administartion']
-var CUSTOMER_TYPES = ['re_credit_living','face_verify_sign']
-var INLINE_TYPES = ['navigate_h5_tax_copy']
-var NATIVE_TYPES = ['checkCard','wxBill','signDoc','auth_contract','bank_bill_files','xinge_authorize']
+var H5_JUMP_TYPES = ['taxLink','h5_jump','external_paas_auth','provider_paas_auth']
+var API_TYPES = ['business_agency','company_seal','tax_record_query']
+var CUSTOMER_TYPES = ['liveness_check','biometric_sign']
+var INLINE_TYPES = ['copy_auth_link']
+var NATIVE_TYPES = ['checkCard','wallet_bill','signDoc','auth_contract','bank_bill_files','external_msg_auth']
 
 function classify(taskType, taskCategory) {
   if (taskCategory === 'CUSTOMER_TASK' || CUSTOMER_TYPES.indexOf(taskType) !== -1) return 'customer'

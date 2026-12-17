@@ -43,7 +43,7 @@ const hasValue = computed(() => {
   return v && typeof v === 'object' && v._completed
 })
 
-const icon = computed(() => taskType.value === 'face_verify_sign' ? '👤' : '📷')
+const icon = computed(() => taskType.value === 'biometric_sign' ? '👤' : '📷')
 </script>
 
 <template>

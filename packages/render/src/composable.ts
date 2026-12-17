@@ -37,39 +37,45 @@ export interface FormRenderState {
  * @param options - 解析选项
  * @returns 包含 groups 和 update 的渲染状态
  */
+function snapshotLayoutFields(
+  fieldStates?: Record<string, { disabled?: boolean; visible?: boolean }>,
+): Record<string, { disabled: boolean; visible: boolean }> | undefined {
+  if (!fieldStates) return undefined
+  const snap: Record<string, { disabled: boolean; visible: boolean }> = {}
+  for (const key of Object.keys(fieldStates)) {
+    const f = fieldStates[key]
+    snap[key] = {
+      disabled: f?.disabled === true,
+      visible: f?.visible !== false,
+    }
+  }
+  return snap
+}
+
 export function createFormRenderState(
   schema: FormSchema,
   fieldStates?: Record<string, { disabled?: boolean; visible?: boolean }>,
   options?: ResolveOptions,
 ): FormRenderState & { update: (fs: typeof fieldStates) => void } {
-  const state: FormRenderState = {
+  // 深快照上次用于 resolve 的 visible/disabled，防止外部原地修改 fieldStates 导致 diff 失效
+  let lastResolvedFields = snapshotLayoutFields(fieldStates)
+
+  const renderState: FormRenderState & { update: (fs: typeof fieldStates) => void } = {
     groups: resolveSchema(schema, fieldStates, options),
-  }
-
-  // 缓存上次用于 resolve 的 fieldStates 快照
-  // 注意: 这和外部的 fieldStates 不是同一个对象,
-  // 外部 fieldStates 包含 value/error 等额外字段,但 resolve 只用到 visible/disabled
-  let lastResolvedFields: typeof fieldStates = fieldStates
-
-  return {
-    ...state,
     update(fs) {
+      const nextSnap = snapshotLayoutFields(fs)
       // ── 增量优化: 跳过无 visible/disabled 变化的 resolve ──
-      if (fs && lastResolvedFields) {
+      if (nextSnap && lastResolvedFields) {
         const prevKeys = Object.keys(lastResolvedFields)
-        const nextKeys = Object.keys(fs)
+        const nextKeys = Object.keys(nextSnap)
 
         // 快速路径: key 数量相同才比较内容
         if (prevKeys.length === nextKeys.length) {
           let hasLayoutChange = false
           for (const key of nextKeys) {
             const prev = lastResolvedFields[key]
-            const next = fs[key]
-            // 仅比较 resolveSchema 实际使用的字段
-            if (
-              prev?.visible !== next?.visible ||
-              prev?.disabled !== next?.disabled
-            ) {
+            const next = nextSnap[key]
+            if (!prev || prev.visible !== next.visible || prev.disabled !== next.disabled) {
               hasLayoutChange = true
               break
             }
@@ -81,9 +87,11 @@ export function createFormRenderState(
         }
       }
 
-      // 缓存当前快照并全量 resolve
-      lastResolvedFields = fs
-      state.groups = resolveSchema(schema, fs, options)
+      // 缓存当前快照并原地更新返回对象上的 groups
+      lastResolvedFields = nextSnap
+      renderState.groups = resolveSchema(schema, fs, options)
     },
   }
+
+  return renderState
 }

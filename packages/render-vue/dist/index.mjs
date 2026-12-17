@@ -1324,7 +1324,7 @@ const Mt = { class: "ctrl-input-wrapper" }, Ot = ["value", "placeholder", "disab
   },
   setup(n) {
     tt((t) => ({
-      v9ce02c4c: I.value
+      v6b22c2e6: I.value
     }));
     const i = n, e = m(() => {
       var t;
@@ -1584,7 +1584,7 @@ const Mt = { class: "ctrl-input-wrapper" }, Ot = ["value", "placeholder", "disab
       ])) : O("v-if", !0)
     ]));
   }
-}), Me = /* @__PURE__ */ W(ea, [["__scopeId", "data-v-d1a3f489"]]), ta = { class: "task-icon" }, la = { class: "task-label" }, aa = {
+}), Me = /* @__PURE__ */ W(ea, [["__scopeId", "data-v-55b58f12"]]), ta = { class: "task-icon" }, la = { class: "task-label" }, aa = {
   key: 0,
   class: "spinner"
 }, na = {
@@ -1730,7 +1730,7 @@ const Mt = { class: "ctrl-input-wrapper" }, Ot = ["value", "placeholder", "disab
       var o;
       const f = (o = i.field) == null ? void 0 : o.value;
       return f && typeof f == "object" && f._completed;
-    }), k = m(() => g.value === "face_verify_sign" ? "👤" : "📷");
+    }), k = m(() => g.value === "biometric_sign" ? "👤" : "📷");
     return (f, o) => (s(), c("div", {
       class: "task-customer",
       onClick: b
@@ -1781,7 +1781,7 @@ const Mt = { class: "ctrl-input-wrapper" }, Ot = ["value", "placeholder", "disab
       ])) : O("v-if", !0)
     ]));
   }
-}), da = /* @__PURE__ */ W(ua, [["__scopeId", "data-v-bb43982b"]]), va = { class: "task-label" }, fa = { class: "inline-card" }, ma = { class: "inline-link" }, pa = /* @__PURE__ */ z({
+}), da = /* @__PURE__ */ W(ua, [["__scopeId", "data-v-24fabba3"]]), va = { class: "task-label" }, fa = { class: "inline-card" }, ma = { class: "inline-link" }, pa = /* @__PURE__ */ z({
   __name: "InlineTask",
   props: {
     item: {},
