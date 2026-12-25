@@ -1,4 +1,4 @@
-<view class="cip-root">
+<view class="cip-root {{embedded ? 'is-embedded' : ''}}">
   <!-- 顶部轻导航（场景切换抽屉 + 模式逃生门） -->
   <view class="cip-nav">
     <view class="cip-scene-btn" bindtap="onOpenSheet" data-sheet="scene">

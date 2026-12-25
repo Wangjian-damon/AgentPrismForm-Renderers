@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "title": "Developer Event Registration",
+  "storageKey": "apf_host_adapter_sample",
+  "apis": [],
+  "groups": [
+    {
+      "key": "g_profile",
+      "title": "Attendee Details",
+      "items": [
+        {
+          "key": "full_name",
+          "type": "input",
+          "label": "Full Name",
+          "required": true,
+          "rules": [
+            {
+              "type": "required",
+              "message": "Please enter your full name"
+            }
+          ]
+        },
+        {
+          "key": "email",
+          "type": "input",
+          "label": "Work Email",
+          "required": true,
+          "rules": [
+            {
+              "type": "required",
+              "message": "Please enter your email"
+            },
+            {
+              "type": "regex",
+              "regex": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "message": "Invalid email address"
+            }
+          ]
+        },
+        {
+          "key": "team_mode",
+          "type": "radioGroup",
+          "label": "Attendance Mode",
+          "required": true,
+          "initOptions": [
+            {
+              "code": "solo",
+              "name": "Solo"
+            },
+            {
+              "code": "team",
+              "name": "Team"
+            }
+          ],
+          "relations": [
+            {
+              "target": "team_size",
+              "effect": "visible",
+              "type": "local",
+              "logic": "value === 'team'"
+            }
+          ]
+        },
+        {
+          "key": "team_size",
+          "type": "stepper",
+          "label": "Team Size",
+          "required": true,
+          "visible": false,
+          "props": {
+            "min": 2,
+            "max": 10
+          }
+        },
+        {
+          "key": "agree_terms",
+          "type": "agreement",
+          "label": "I accept the event code of conduct",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

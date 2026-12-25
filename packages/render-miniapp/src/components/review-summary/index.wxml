@@ -1,0 +1,32 @@
+<view class="fr-review">
+  <view class="fr-review__banner">
+    <text class="fr-review__title">{{title}}</text>
+    <text class="fr-review__sub">请核对以下信息，敏感要素默认脱敏保护</text>
+  </view>
+
+  <view
+    wx:for="{{sections}}"
+    wx:for-item="sec"
+    wx:key="key"
+    class="fr-review__card"
+  >
+    <view class="fr-review__card-title">{{sec.title}}</view>
+    <view
+      wx:for="{{sec.rows}}"
+      wx:for-item="row"
+      wx:key="key"
+      class="fr-review__row"
+    >
+      <text class="fr-review__label">{{row.label}}</text>
+      <view class="fr-review__val-wrap">
+        <text class="fr-review__val {{row.isEmpty ? 'is-empty' : ''}}">{{row.displayText}}</text>
+        <text
+          wx:if="{{row.canMask}}"
+          class="fr-review__eye"
+          data-key="{{row.key}}"
+          catchtap="onToggleReveal"
+        >{{row.isRevealed ? '隐藏' : '显示'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

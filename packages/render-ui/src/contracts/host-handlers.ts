@@ -88,6 +88,38 @@ export interface FormUiHostHandlers {
   loadSelectOptions?: (ctx: {
     item: FormItem
   }) => Promise<Array<{ code: string | number; name: string }>> | Array<{ code: string | number; name: string }>
+
+  /**
+   * 证照 OCR 识别钩子（供 credential-ocr-card 复合卡片调用；未注入时仅提供手动展开填写）。
+   */
+  recognizeCredentialOcr?: (ctx: {
+    imagePath: string
+    groupKey?: string
+    presentation: any
+  }) => Promise<{
+    name?: string
+    idcard?: string
+    expiry?: string | string[]
+    isDemo?: boolean
+  }>
+
+  /**
+   * 借款实时试算钩子（供 loan-quote-card 复合卡片优先异步调用；未注入时走内置参考纯函数）。
+   */
+  calculateLoanQuote?: (ctx: {
+    amount: number
+    termMonths: number
+    method: 'equal_pi' | 'equal_p' | 'interest_only'
+    annualRate?: number
+  }) => Promise<{
+    ok: boolean
+    monthlyPayment?: number
+    firstMonthPayment?: number
+    lastMonthPayment?: number
+    totalInterest?: number
+    totalPayment?: number
+    disclaimer?: string
+  }>
 }
 
 /** provide / 全局注入用的 key（Vue） */

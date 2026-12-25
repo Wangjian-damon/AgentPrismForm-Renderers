@@ -90,7 +90,10 @@ Component({
           if (res && res[0]) {
             var canvas = res[0].node
             var ctx = canvas.getContext('2d')
-            var dpr = wx.getSystemInfoSync().pixelRatio
+            var winInfo = typeof wx.getWindowInfo === 'function'
+              ? wx.getWindowInfo()
+              : (typeof wx.getSystemInfoSync === 'function' ? wx.getSystemInfoSync() : { pixelRatio: 2 })
+            var dpr = (winInfo && winInfo.pixelRatio) || 2
             canvas.width = res[0].width * dpr
             canvas.height = res[0].height * dpr
             ctx.scale(dpr, dpr)

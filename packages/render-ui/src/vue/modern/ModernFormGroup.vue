@@ -7,6 +7,13 @@
 import { computed, inject, ref, unref, watch, type Component, type ComputedRef } from 'vue'
 import type { FormCore } from '@agentprismform/core'
 import type { ResolvedFormGroup } from '@agentprismform/render'
+import { FORM_UI_HOST_HANDLERS_KEY, type FormUiHostHandlers } from '../../contracts/host-handlers'
+import {
+  LOAN_QUOTE_DISCLAIMER,
+  resolveGroupPresentation,
+  resolveLoanQuoteFromFields,
+} from '../../contracts/compound-cards'
+import { maskSensitiveValue } from '../../contracts/input-experience'
 import ModernFormItemBridge from './ModernFormItemBridge.vue'
 import {
   MODERN_COLLAPSIBLE_KEY,
@@ -37,6 +44,7 @@ const injectedSkin = inject(MODERN_SHELL_SKIN_KEY, 'fin-minimal')
 const injectedThemeOverride = inject(MODERN_THEME_OVERRIDE_KEY, null)
 const injectedCollapsible = inject(MODERN_COLLAPSIBLE_KEY, false)
 const injectedLocale = inject(MODERN_LOCALE_KEY, 'zh-CN')
+const injectedHost = inject<FormUiHostHandlers | null>(FORM_UI_HOST_HANDLERS_KEY, null)
 const msg = computed(() => getModernMessages(normalizeModernLocale(unref(injectedLocale))))
 
 const skinId = computed<ModernShellSkin>(() => {
@@ -95,6 +103,78 @@ function toggleCollapse() {
   if (!isCollapsible.value) return
   collapsed.value = !collapsed.value
 }
+
+const presentation = computed(() => resolveGroupPresentation(props.group))
+const ocrCollapsed = ref(false)
+const ocrBusy = ref(false)
+const ocrIsDemo = ref(false)
+const ocrError = ref('')
+
+const ocrHasValues = computed(() => {
+  const p = presentation.value
+  if (!p || p.type !== 'credential-ocr-card') return false
+  return Boolean(
+    String(props.fields[p.nameKey]?.value || '').trim() &&
+      String(props.fields[p.idcardKey]?.value || '').trim(),
+  )
+})
+const ocrMaskedId = computed(() => {
+  const p = presentation.value
+  if (!p || p.type !== 'credential-ocr-card') return ''
+  return maskSensitiveValue(String(props.fields[p.idcardKey]?.value || ''), 'idcard')
+})
+const ocrCanRecognize = computed(() =>
+  Boolean(injectedHost && typeof injectedHost.recognizeCredentialOcr === 'function'),
+)
+const ocrHasError = computed(() => {
+  const p = presentation.value
+  if (!p || p.type !== 'credential-ocr-card') return false
+  return Boolean(
+    props.fields[p.nameKey]?.errMsg ||
+      props.fields[p.idcardKey]?.errMsg ||
+      (p.expiryKey && props.fields[p.expiryKey]?.errMsg),
+  )
+})
+watch(ocrHasError, (hasErr) => {
+  if (hasErr && ocrCollapsed.value) ocrCollapsed.value = false
+})
+
+async function onOcrScan() {
+  const p = presentation.value
+  if (!p || p.type !== 'credential-ocr-card' || !injectedHost?.recognizeCredentialOcr || ocrBusy.value) {
+    return
+  }
+  ocrBusy.value = true
+  ocrError.value = ''
+  try {
+    const res = await injectedHost.recognizeCredentialOcr({
+      imagePath: '',
+      groupKey: props.group.key,
+      presentation: p,
+    })
+    if (res?.name) props.formCore?.setControlData?.(p.nameKey, String(res.name))
+    if (res?.idcard) props.formCore?.setControlData?.(p.idcardKey, String(res.idcard))
+    if (p.expiryKey && res?.expiry !== undefined) {
+      props.formCore?.setControlData?.(p.expiryKey, res.expiry)
+    }
+    ocrIsDemo.value = Boolean(res?.isDemo)
+    if (res?.name && res?.idcard) ocrCollapsed.value = true
+  } catch (err: any) {
+    ocrError.value = err?.message || '识别失败，请展开手动填写'
+  } finally {
+    ocrBusy.value = false
+  }
+}
+
+const loanQuote = computed(() => {
+  const p = presentation.value
+  if (!p || p.type !== 'loan-quote-card') return null
+  return resolveLoanQuoteFromFields(p, props.fields)
+})
+function formatMoney(n?: number): string {
+  if (typeof n !== 'number' || !Number.isFinite(n)) return '—'
+  return `¥${n.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+}
 </script>
 
 <template>
@@ -150,7 +230,44 @@ function toggleCollapse() {
       </div>
     </header>
 
-    <div v-show="!collapsed" class="fs-group__card">
+    <div v-if="!collapsed && presentation?.type === 'credential-ocr-card'" class="fs-ocr">
+      <div v-if="ocrCollapsed && ocrHasValues" class="fs-ocr__card">
+        <div class="fs-ocr__main">
+          <div class="fs-ocr__row">
+            <strong class="fs-ocr__name">{{ fields[presentation.nameKey]?.value }}</strong>
+            <span class="fs-ocr__badge">{{ ocrIsDemo ? '演示识别' : '已核验' }}</span>
+          </div>
+          <span class="fs-ocr__id">{{ ocrMaskedId }}</span>
+        </div>
+        <button type="button" class="fs-ocr__edit" @click="ocrCollapsed = false">修改</button>
+      </div>
+      <div v-else class="fs-ocr__bar">
+        <button v-if="ocrCanRecognize" type="button" class="fs-ocr__scan" @click="onOcrScan">
+          {{ ocrBusy ? '识别中…' : presentation.title || '拍摄 / 上传身份证自动识别' }}
+        </button>
+        <div class="fs-ocr__tip-row">
+          <span>{{ ocrCanRecognize ? '也可直接手动填写下方字段' : '请直接手动填写下方身份证信息' }}</span>
+          <button v-if="ocrHasValues" type="button" class="fs-ocr__link" @click="ocrCollapsed = true">收起名片</button>
+        </div>
+        <span v-if="ocrError" class="fs-ocr__err">{{ ocrError }}</span>
+      </div>
+    </div>
+
+    <div v-if="!collapsed && presentation?.type === 'loan-quote-card' && loanQuote" class="fs-quote">
+      <div class="fs-quote__main">
+        <div>
+          <div class="fs-quote__lbl">{{ loanQuote.method === 'equal_p' ? '首月参考月供' : loanQuote.method === 'interest_only' ? '每月参考付息' : '参考月供' }}</div>
+          <div class="fs-quote__num">{{ loanQuote.ok ? formatMoney(loanQuote.monthlyPayment) : '—' }}</div>
+        </div>
+        <div style="text-align: right">
+          <div class="fs-quote__lbl">参考总利息</div>
+          <div class="fs-quote__sub">{{ loanQuote.ok ? formatMoney(loanQuote.totalInterest) : '—' }}</div>
+        </div>
+      </div>
+      <div class="fs-quote__disc">{{ loanQuote.disclaimer || LOAN_QUOTE_DISCLAIMER }}</div>
+    </div>
+
+    <div v-show="!collapsed && !(presentation?.type === 'credential-ocr-card' && ocrCollapsed && ocrHasValues)" class="fs-group__card">
       <component
         :is="FormItemComp"
         v-for="(item, idx) in visibleItems"
@@ -257,4 +374,41 @@ function toggleCollapse() {
 .fs-group[data-modern-skin='clean-outline'] .fs-group__card {
   padding: 4px 0;
 }
+.fs-ocr { margin-bottom: 8px; }
+.fs-ocr__card {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border-radius: 14px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+.fs-ocr__main { display: flex; flex-direction: column; gap: 3px; }
+.fs-ocr__row { display: flex; align-items: center; gap: 8px; }
+.fs-ocr__name { font-size: 15px; color: #0f172a; }
+.fs-ocr__badge { font-size: 10px; font-weight: 600; color: #15803d; background: #dcfce7; padding: 1px 6px; border-radius: 999px; }
+.fs-ocr__id { font-size: 13px; color: #334155; font-family: ui-monospace, monospace; }
+.fs-ocr__edit {
+  font-size: 12.5px; font-weight: 600; color: var(--fs-brand, #0f52ba);
+  padding: 4px 10px; border-radius: 999px; background: #fff;
+  border: 1px solid rgba(15, 82, 186, 0.25); cursor: pointer;
+}
+.fs-ocr__bar { display: flex; flex-direction: column; gap: 6px; }
+.fs-ocr__scan {
+  padding: 10px 14px; border-radius: 12px;
+  background: var(--fs-brand-soft, #eef4ff);
+  border: 1px dashed var(--fs-brand, #0f52ba);
+  color: var(--fs-brand, #0f52ba); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.fs-ocr__tip-row { display: flex; justify-content: space-between; font-size: 11px; color: #64748b; }
+.fs-ocr__link { border: none; background: transparent; color: var(--fs-brand, #0f52ba); font-size: 11px; cursor: pointer; }
+.fs-ocr__err { font-size: 11px; color: #dc2626; }
+.fs-quote {
+  margin-bottom: 8px; padding: 12px 14px; border-radius: 14px;
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+  color: #fff; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+}
+.fs-quote__main { display: flex; align-items: flex-end; justify-content: space-between; }
+.fs-quote__lbl { font-size: 11px; opacity: 0.82; }
+.fs-quote__num { font-size: 20px; font-weight: 700; }
+.fs-quote__sub { font-size: 14px; font-weight: 600; }
+.fs-quote__disc { margin-top: 6px; font-size: 10px; opacity: 0.72; }
 </style>

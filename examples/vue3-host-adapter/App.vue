@@ -16,7 +16,7 @@ import {
   type ModernShellSkin,
 } from '@agentprismform/render-ui'
 // Replace with your exported form.bundle.json or fetch('/api/forms/onboarding/bundle')
-import releaseBundle from '../../packages/templates/schemas/event-registration.en.schema.json'
+import releaseBundle from './sample.schema.json'
 
 const schema = releaseBundle as unknown as FormSchema
 const skin = ref<ModernShellSkin>('fin-minimal')

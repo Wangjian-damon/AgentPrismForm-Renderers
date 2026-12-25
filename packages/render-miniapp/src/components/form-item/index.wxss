@@ -54,13 +54,13 @@
   width: 16px;
   text-align: center;
   font-size: 16px;
-  color: var(--td-text-color-placeholder, rgba(0, 0, 0, 0.4));
+  color: #64748b;
   line-height: 24px;
 }
 .form-error {
   font-size: 12px;
   line-height: 20px;
-  color: var(--td-error-color, #D54941);
+  color: var(--td-error-color, #C83A32);
   margin-top: 4px;
 }
 .form-help {
@@ -68,4 +68,10 @@
   line-height: 20px;
   color: var(--td-text-color-secondary, rgba(0, 0, 0, 0.6));
   margin-top: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .form-icon {
+    color: #cbd5e1;
+  }
 }

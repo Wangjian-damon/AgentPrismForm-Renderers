@@ -1,6 +1,6 @@
 {
   "name": "@agentprismform/render-miniapp",
-  "version": "2.8.0",
+  "version": "2.10.0",
   "description": "[Official Renderer · WeChat Miniapp] One-package native WXML/WXSS renderer (auto-selected by @agentprismform/agent-plugin for Miniapp repos)",
   "main": "src/index.js",
   "files": [
@@ -22,7 +22,7 @@
     "url": "https://github.com/Wangjian-damon/AgentPrismForm-Renderers/issues"
   },
   "dependencies": {
-    "@agentprismform/core": "^2.8.0",
-    "@agentprismform/render": "^2.8.0"
+    "@agentprismform/core": "^2.10.0",
+    "@agentprismform/render": "^2.10.0"
   }
 }

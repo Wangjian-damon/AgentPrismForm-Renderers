@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import type { FormSchema } from '@agentprismform/core'
 import { FormRender } from '@agentprismform/render-web'
-import eventSchema from '../../packages/templates/schemas/event-registration.schema.json'
+import eventSchema from './sample.schema.json'
 
 export function App() {
   const schema = eventSchema as unknown as FormSchema

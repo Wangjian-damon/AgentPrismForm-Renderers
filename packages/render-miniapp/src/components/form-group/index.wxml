@@ -1,18 +1,67 @@
-<view class="form-group">
+<view class="form-group {{modernSkin ? 'form-group--modern form-group--skin-' + modernSkin : ''}}">
   <view
     wx:if="{{group.title}}"
-    class="group-header {{labelAlign === 'top' ? 'group-header--top' : 'group-header--left'}}"
+    class="group-header {{labelAlign === 'top' ? 'group-header--top' : 'group-header--left'}} {{collapsible ? 'group-header--collapsible' : ''}}"
+    bindtap="onToggleCollapse"
   >
-    <text class="group-title">{{group.title}}</text>
-    <text wx:if="{{group.description}}" class="group-desc">{{group.description}}</text>
+    <view class="group-header__main">
+      <text class="group-title">{{group.title}}</text>
+      <text wx:if="{{group.description}}" class="group-desc">{{group.description}}</text>
+    </view>
+    <view wx:if="{{modernSkin || collapsible}}" class="group-header__meta">
+      <text wx:if="{{errorCount > 0}}" class="group-error-dot">{{errorCount}} 项待完善</text>
+      <text class="group-progress">{{filledCount}}/{{visibleItems.length}}</text>
+      <text wx:if="{{collapsible}}" class="group-caret">{{collapsed ? '展开 ▾' : '收起 ▴'}}</text>
+    </view>
   </view>
-  <view class="group-body">
+
+  <!-- 复合卡片 A：拍证 OCR 核验折叠名片 -->
+  <view wx:if="{{!collapsed && presentationType === 'credential-ocr-card'}}" class="fg-ocr">
+    <view wx:if="{{ocrCollapsed && ocrHasValues}}" class="fg-ocr__card">
+      <view class="fg-ocr__card-main">
+        <view class="fg-ocr__card-row">
+          <text class="fg-ocr__name">{{ocrName}}</text>
+          <text class="fg-ocr__badge">{{ocrIsDemo ? '演示识别' : '已核验'}}</text>
+        </view>
+        <text class="fg-ocr__id">{{ocrMaskedId}}</text>
+        <text wx:if="{{ocrExpiryText}}" class="fg-ocr__exp">有效期：{{ocrExpiryText}}</text>
+      </view>
+      <text class="fg-ocr__edit" catchtap="onOcrExpand">修改</text>
+    </view>
+    <view wx:else class="fg-ocr__bar">
+      <view wx:if="{{ocrCanRecognize}}" class="fg-ocr__scan-btn" catchtap="onOcrScanTap">
+        <text>{{ocrBusy ? '识别中…' : (ocrConfig.title || '拍摄 / 上传身份证自动识别')}}</text>
+      </view>
+      <view class="fg-ocr__manual-row">
+        <text class="fg-ocr__manual-tip">{{ocrCanRecognize ? '也可直接手动填写下方字段' : '请直接手动填写下方身份证信息'}}</text>
+        <text wx:if="{{ocrHasValues}}" class="fg-ocr__collapse" catchtap="onOcrCollapse">收起名片</text>
+      </view>
+      <text wx:if="{{ocrError}}" class="fg-ocr__err">{{ocrError}}</text>
+    </view>
+  </view>
+
+  <!-- 复合卡片 B：借款金额/期数/还款方式实时月供试算条 -->
+  <view wx:if="{{!collapsed && presentationType === 'loan-quote-card'}}" class="fg-quote">
+    <view class="fg-quote__main">
+      <view class="fg-quote__col">
+        <text class="fg-quote__lbl">{{quotePaymentLabel}}</text>
+        <text class="fg-quote__num">{{quoteMonthlyText}}</text>
+      </view>
+      <view class="fg-quote__col fg-quote__col--right">
+        <text class="fg-quote__lbl">参考总利息（年化 {{quoteRateText}}）</text>
+        <text class="fg-quote__sub">{{quoteInterestText}}</text>
+      </view>
+    </view>
+    <text class="fg-quote__disclaimer">{{quoteDisclaimer}}</text>
+  </view>
+
+  <view class="group-body" wx:if="{{!collapsed && !(presentationType === 'credential-ocr-card' && ocrCollapsed && ocrHasValues)}}">
     <block wx:if="{{!useTdShell}}">
       <form-item
         wx:for="{{visibleItems}}"
         wx:key="key"
         item="{{item}}"
-        field="{{fields[item.key]}}"
+        field="{{fields[item.key] || emptyField}}"
         formCore="{{formCore}}"
         labelAlign="{{labelAlign}}"
         labelWidth="{{labelWidth}}"
@@ -24,12 +73,15 @@
       <form-item-td
         wx:for="{{visibleItems}}"
         wx:key="key"
+        class="fg-item-td"
         item="{{item}}"
-        field="{{fields[item.key]}}"
+        field="{{fields[item.key] || emptyField}}"
         formCore="{{formCore}}"
+        modernSkin="{{modernSkin}}"
         labelAlign="{{labelAlign}}"
         labelWidth="{{labelWidth}}"
         bind:change="onItemChange"
+        bind:telemetry="onItemTelemetry"
       />
     </block>
   </view>

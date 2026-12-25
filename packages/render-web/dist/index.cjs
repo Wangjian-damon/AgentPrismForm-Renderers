@@ -27,7 +27,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/index.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/index.ts
 var src_exports = {};
 __export(src_exports, {
   CONTROL_MAP: () => CONTROL_MAP,
@@ -91,23 +91,23 @@ __export(src_exports, {
 });
 module.exports = __toCommonJS(src_exports);
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/PrismForm.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/PrismForm.tsx
 var import_react21 = require("react");
 var import_core = require("@agentprismform/core");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/FormRender.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/FormRender.tsx
 var import_react20 = require("react");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/FormGroup.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/FormGroup.tsx
 var import_react19 = require("react");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/FormItem.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/FormItem.tsx
 var import_react18 = require("react");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/InputControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/InputControl.tsx
 var import_react2 = require("react");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/i18nMessages.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/i18nMessages.ts
 function normalizeWebLocale(raw) {
   const s = String(raw || "").trim().toLowerCase();
   if (s === "en" || s.startsWith("en-") || s.startsWith("en_")) return "en-US";
@@ -335,7 +335,7 @@ function getWebMessages(locale) {
   return normalizeWebLocale(locale) === "en-US" ? EN_MESSAGES : ZH_MESSAGES;
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/inputExperience.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/inputExperience.ts
 function resolveWebKeyboardKind(item) {
   if (!item) return "text";
   const t = String(item.type || "").toLowerCase();
@@ -650,7 +650,7 @@ function runWebAlgorithmCheck(item, value, locale) {
   return { valid: true };
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/i18n.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/i18n.ts
 var import_react = __toESM(require("react"));
 var FormWebLocaleContext = import_react.default.createContext("zh-CN");
 function useWebLocale() {
@@ -660,7 +660,7 @@ function useWebMessages() {
   return getWebMessages(useWebLocale());
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/InputControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/InputControl.tsx
 var import_jsx_runtime = require("react/jsx-runtime");
 function InputControl({ item, field, onChange, onFocus, onBlur }) {
   const msg = useWebMessages();
@@ -830,10 +830,10 @@ function InputControl({ item, field, onChange, onFocus, onBlur }) {
   ] });
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/SelectControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/SelectControl.tsx
 var import_react6 = require("react");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/helpers.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/helpers.ts
 function getRightIcon(type) {
   switch (type) {
     case "select":
@@ -873,10 +873,10 @@ function getPlaceholder(item) {
   return item.placeholder || `\u8BF7\u8F93\u5165${item.label || ""}`;
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/hostHandlers.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/hostHandlers.ts
 var import_react3 = require("react");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/previewHostHandlers.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/previewHostHandlers.ts
 function createPreviewHostHandlers(options) {
   return {
     uploadFile: async (file) => {
@@ -911,17 +911,17 @@ function createPreviewHostHandlers(options) {
   };
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/hostHandlers.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/hostHandlers.ts
 var FormWebHostHandlersContext = (0, import_react3.createContext)(null);
 function useFormWebHostHandlers() {
   return (0, import_react3.useContext)(FormWebHostHandlersContext);
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/BottomPopup.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/BottomPopup.tsx
 var import_react5 = require("react");
 var import_react_dom = require("react-dom");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/theme/index.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/theme/index.ts
 var import_react4 = require("react");
 var import_render = require("@agentprismform/render");
 var import_render2 = require("@agentprismform/render");
@@ -932,7 +932,7 @@ function useFormThemeCssVars() {
   return (0, import_react4.useContext)(FormThemeCssVarsContext);
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/BottomPopup.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/BottomPopup.tsx
 var import_jsx_runtime2 = require("react/jsx-runtime");
 function RightChevron({ disabled }) {
   return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
@@ -1094,7 +1094,7 @@ function BottomPopup({
   );
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/SelectControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/SelectControl.tsx
 var import_jsx_runtime3 = require("react/jsx-runtime");
 function SelectControl({ item, field, onChange }) {
   const locale = useWebLocale();
@@ -1263,7 +1263,7 @@ function SelectControl({ item, field, onChange }) {
   ] });
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/CascaderControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/CascaderControl.tsx
 var import_react7 = require("react");
 var import_render3 = require("@agentprismform/render");
 var import_jsx_runtime4 = require("react/jsx-runtime");
@@ -1655,16 +1655,16 @@ function CascaderControl({ item, field, onChange, formCore }) {
   ] });
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/AddressControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/AddressControl.tsx
 var import_react8 = __toESM(require("react"));
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/addressMock.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/addressMock.ts
 var import_render4 = require("@agentprismform/render");
 function createPreviewAddressFetcher(options) {
   return (0, import_render4.createDefaultLinkageFetcher)(options);
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/AddressControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/AddressControl.tsx
 var import_jsx_runtime5 = require("react/jsx-runtime");
 var SPEC_CUT = { "710000": 1, "810000": 2, "820000": 2 };
 function displayFromField(field) {
@@ -2071,10 +2071,10 @@ function AddressControl({ item, field, onChange, formCore }) {
   ] });
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/AgreementControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/AgreementControl.tsx
 var import_react9 = require("react");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/agreementHelpers.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/agreementHelpers.ts
 function resolveWebAgreementConfig(item) {
   const nodeProps = item?.extra?.nodeProps || {};
   const hasTrue = Object.prototype.hasOwnProperty.call(nodeProps, "true_value") && nodeProps.true_value !== void 0;
@@ -2146,7 +2146,7 @@ function isWebAgreementChecked(value, config) {
   return value === true || value === "true" || value === "1" || value === 1;
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/AgreementControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/AgreementControl.tsx
 var import_jsx_runtime6 = require("react/jsx-runtime");
 function AgreementControl({ item, field, onChange }) {
   const [activeDoc, setActiveDoc] = (0, import_react9.useState)(null);
@@ -2302,13 +2302,13 @@ function AgreementControl({ item, field, onChange }) {
   );
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/ListControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/ListControl.tsx
 var import_react12 = require("react");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/DateControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/DateControl.tsx
 var import_react10 = require("react");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/dateHelpers.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/dateHelpers.ts
 function resolveWebDateGranularity(item, locale) {
   const msg = getWebMessages(locale);
   const raw = String(item?.props?.fields || item?.extra?.nodeProps?.fields || "").trim().toLowerCase();
@@ -2333,7 +2333,7 @@ function resolveWebDateGranularity(item, locale) {
   };
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/DateControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/DateControl.tsx
 var import_jsx_runtime7 = require("react/jsx-runtime");
 function normalizeRange(v) {
   if (Array.isArray(v)) return [String(v[0] || ""), String(v[1] || "")];
@@ -2633,7 +2633,7 @@ function DateControl({ item, field, onChange }) {
   ] });
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/UniversalControls.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/UniversalControls.tsx
 var import_react11 = require("react");
 var import_jsx_runtime8 = require("react/jsx-runtime");
 function normalizeOptions(item) {
@@ -3012,7 +3012,7 @@ function FileUploadControl({ item, field, onChange }) {
   ] });
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/ListControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/ListControl.tsx
 var import_jsx_runtime9 = require("react/jsx-runtime");
 function ListControl({ item, field, onChange }) {
   const msg = useWebMessages();
@@ -3174,11 +3174,11 @@ function ListControl({ item, field, onChange }) {
   ] });
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/SearchControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/SearchControl.tsx
 var import_react13 = require("react");
 var import_react_dom2 = require("react-dom");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/searchHelpers.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/searchHelpers.ts
 function buildWebSearchInjects(keyword, itemProps, fields) {
   const injects = { keywords: keyword };
   if (itemProps?.searchType) injects.searchType = itemProps.searchType;
@@ -3209,7 +3209,7 @@ function normalizeWebSearchOption(option, valueCustomKey) {
   return { code: code || name, name: name || code, raw };
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/SearchControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/SearchControl.tsx
 var import_jsx_runtime10 = require("react/jsx-runtime");
 function SearchControl({ item, field, formCore, onChange }) {
   const themeCssVars = useFormThemeCssVars();
@@ -3451,7 +3451,7 @@ function SearchControl({ item, field, formCore, onChange }) {
   ] });
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/VerifyCodeControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/VerifyCodeControl.tsx
 var import_react14 = require("react");
 var import_jsx_runtime11 = require("react/jsx-runtime");
 function VerifyCodeControl({ item, field, onChange, formCore }) {
@@ -3596,7 +3596,7 @@ function VerifyCodeControl({ item, field, onChange, formCore }) {
   ] });
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/ImageUploadControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/ImageUploadControl.tsx
 var import_react15 = require("react");
 var import_jsx_runtime12 = require("react/jsx-runtime");
 function normalizeUrls(v) {
@@ -3799,7 +3799,7 @@ function ImageUploadControl({ item, field, onChange }) {
   ] });
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/SliderControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/SliderControl.tsx
 var import_react16 = require("react");
 var import_jsx_runtime13 = require("react/jsx-runtime");
 function SliderControl({ item, field, onChange }) {
@@ -3854,10 +3854,10 @@ function SliderControl({ item, field, onChange }) {
   ] });
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/ExtensionControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/ExtensionControl.tsx
 var import_react17 = require("react");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/taskRouting.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/taskRouting.ts
 var ADDRESS_TYPES = /* @__PURE__ */ new Set(["address", "address5", "addressPinyin"]);
 var WEB_TASK_TYPE_LABELS = {
   signature: "\u624B\u5199\u7B7E\u540D",
@@ -3956,7 +3956,7 @@ function formatWebTaskStatusText(meta, field) {
   return "\u53BB\u529E\u7406";
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/controls/ExtensionControl.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/controls/ExtensionControl.tsx
 var import_jsx_runtime14 = require("react/jsx-runtime");
 function resolveExtensionNote(type, msg) {
   if (type === "signature") return msg.extensionSignatureHint;
@@ -4068,10 +4068,10 @@ function ExtensionControl({ item, field, onChange, formCore }) {
   );
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/FormItem.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/FormItem.tsx
 var import_render5 = require("@agentprismform/render");
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/controlMap.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/controlMap.ts
 var CONTROL_MAP = {
   input: "InputControl",
   textarea: "InputControl",
@@ -4106,7 +4106,7 @@ function resolveWebControlName(type) {
   return CONTROL_MAP[type] || "InputControl";
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/customControls.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/customControls.ts
 function resolveWebCustomControl(customControls, item) {
   if (!customControls || !item) return null;
   if (item.key && customControls[item.key]) return customControls[item.key];
@@ -4118,7 +4118,7 @@ function resolveWebCustomControl(customControls, item) {
   return null;
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/FormItem.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/FormItem.tsx
 var import_jsx_runtime15 = require("react/jsx-runtime");
 var COMPONENT_REGISTRY = {
   InputControl,
@@ -4363,7 +4363,7 @@ function FormItem({
   );
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/modernSkin.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/modernSkin.ts
 var WEB_MODERN_SKIN_LIST = [
   {
     id: "fin-minimal",
@@ -4513,7 +4513,99 @@ function computeWebFormProgress(groups, fields) {
   };
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/FormGroup.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/compoundCards.ts
+var WEB_LOAN_QUOTE_DISCLAIMER = "\u53C2\u8003\u8BD5\u7B97\uFF0C\u4EE5\u5B9E\u9645\u5BA1\u6279\u4E3A\u51C6";
+var WEB_DEFAULT_ANNUAL_RATE = 0.06;
+function round2(n) {
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+function resolveWebGroupPresentation(group) {
+  const p = group && group.presentation;
+  if (!p || typeof p !== "object") return null;
+  if (p.type === "credential-ocr-card") {
+    if (typeof p.nameKey !== "string" || !p.nameKey.trim()) return null;
+    if (typeof p.idcardKey !== "string" || !p.idcardKey.trim()) return null;
+    return {
+      type: "credential-ocr-card",
+      nameKey: p.nameKey.trim(),
+      idcardKey: p.idcardKey.trim(),
+      expiryKey: typeof p.expiryKey === "string" && p.expiryKey.trim() ? p.expiryKey.trim() : void 0,
+      title: typeof p.title === "string" && p.title.trim() ? p.title.trim() : void 0
+    };
+  }
+  if (p.type === "loan-quote-card") {
+    if (typeof p.amountKey !== "string" || !p.amountKey.trim()) return null;
+    if (typeof p.termKey !== "string" || !p.termKey.trim()) return null;
+    if (typeof p.repayMethodKey !== "string" || !p.repayMethodKey.trim()) return null;
+    return {
+      type: "loan-quote-card",
+      amountKey: p.amountKey.trim(),
+      termKey: p.termKey.trim(),
+      repayMethodKey: p.repayMethodKey.trim(),
+      referenceAnnualRate: typeof p.referenceAnnualRate === "number" && Number.isFinite(p.referenceAnnualRate) && p.referenceAnnualRate >= 0 ? p.referenceAnnualRate : WEB_DEFAULT_ANNUAL_RATE,
+      amountUnit: p.amountUnit === "wan" ? "wan" : "yuan",
+      repayMethodMap: p.repayMethodMap && typeof p.repayMethodMap === "object" ? { ...p.repayMethodMap } : void 0
+    };
+  }
+  return null;
+}
+function computeWebLoanQuotePreview(input) {
+  const principal = Number(input?.amount);
+  const n = Number(input?.termMonths);
+  const annualRate = input?.annualRate === void 0 ? WEB_DEFAULT_ANNUAL_RATE : Number(input.annualRate);
+  const method = input?.method;
+  if (!Number.isFinite(principal) || principal <= 0 || !Number.isFinite(n) || n <= 0 || Math.floor(n) !== n || !Number.isFinite(annualRate) || annualRate < 0) {
+    return { ok: false, disclaimer: WEB_LOAN_QUOTE_DISCLAIMER };
+  }
+  const r = annualRate / 12;
+  if (method === "equal_pi") {
+    const rawMonthly = r === 0 ? principal / n : principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    if (!Number.isFinite(rawMonthly)) return { ok: false, disclaimer: WEB_LOAN_QUOTE_DISCLAIMER };
+    const monthlyPayment = round2(rawMonthly);
+    const totalPayment = round2(monthlyPayment * n);
+    const totalInterest = round2(Math.max(0, totalPayment - principal));
+    return { ok: true, method, principal: round2(principal), termMonths: n, annualRate, monthlyPayment, firstMonthPayment: monthlyPayment, lastMonthPayment: monthlyPayment, totalInterest, totalPayment, disclaimer: WEB_LOAN_QUOTE_DISCLAIMER };
+  }
+  if (method === "equal_p") {
+    const mp = principal / n;
+    const firstMonthPayment = round2(mp + principal * r);
+    const lastMonthPayment = round2(mp + mp * r);
+    const totalInterest = round2(principal * r * (n + 1) / 2);
+    const totalPayment = round2(principal + totalInterest);
+    return { ok: true, method, principal: round2(principal), termMonths: n, annualRate, monthlyPayment: firstMonthPayment, firstMonthPayment, lastMonthPayment, totalInterest, totalPayment, disclaimer: WEB_LOAN_QUOTE_DISCLAIMER };
+  }
+  if (method === "interest_only") {
+    const monthlyPayment = round2(principal * r);
+    const lastMonthPayment = round2(principal + principal * r);
+    const totalInterest = round2(principal * r * n);
+    const totalPayment = round2(principal + totalInterest);
+    return { ok: true, method, principal: round2(principal), termMonths: n, annualRate, monthlyPayment, firstMonthPayment: monthlyPayment, lastMonthPayment, totalInterest, totalPayment, disclaimer: WEB_LOAN_QUOTE_DISCLAIMER };
+  }
+  return { ok: false, disclaimer: WEB_LOAN_QUOTE_DISCLAIMER };
+}
+function readRawScalar(field) {
+  const v = field && field.value;
+  if (v && typeof v === "object") {
+    if (v.code !== void 0 && v.code !== null) return String(v.code).trim();
+    if (v.name !== void 0 && v.name !== null) return String(v.name).trim();
+    return "";
+  }
+  return v == null ? "" : String(v).trim();
+}
+function resolveWebLoanQuoteFromFields(config, fields) {
+  if (!config || !fields) return { ok: false, disclaimer: WEB_LOAN_QUOTE_DISCLAIMER };
+  const rawAmt = readRawScalar(fields[config.amountKey]).replace(/,/g, "");
+  const parsedAmt = Number(rawAmt);
+  const amount = config.amountUnit === "wan" && Number.isFinite(parsedAmt) ? parsedAmt * 1e4 : parsedAmt;
+  const termMatch = readRawScalar(fields[config.termKey]).match(/\d+/);
+  const termMonths = termMatch ? Number(termMatch[0]) : NaN;
+  const rawMethod = readRawScalar(fields[config.repayMethodKey]);
+  const mapped = config.repayMethodMap && config.repayMethodMap[rawMethod] || (rawMethod === "equal_pi" || rawMethod === "equal_p" || rawMethod === "interest_only" ? rawMethod : rawMethod.includes("\u7B49\u989D\u672C\u91D1") ? "equal_p" : rawMethod.includes("\u5148\u606F\u540E\u672C") ? "interest_only" : rawMethod.includes("\u7B49\u989D\u672C\u606F") || rawMethod === "" ? "equal_pi" : "");
+  if (!mapped) return { ok: false, disclaimer: WEB_LOAN_QUOTE_DISCLAIMER };
+  return computeWebLoanQuotePreview({ amount, termMonths, annualRate: config.referenceAnnualRate, method: mapped });
+}
+
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/FormGroup.tsx
 var import_jsx_runtime16 = require("react/jsx-runtime");
 function FormGroup({
   group,
@@ -4532,9 +4624,55 @@ function FormGroup({
   renderControl
 }) {
   const msg = useWebMessages();
+  const hostHandlers = useFormWebHostHandlers();
   const items = group.items || [];
   const isModern = skin !== "tdesign";
   const [collapsed, setCollapsed] = (0, import_react19.useState)(false);
+  const presentation = resolveWebGroupPresentation(group);
+  const [ocrCollapsed, setOcrCollapsed] = (0, import_react19.useState)(false);
+  const [ocrBusy, setOcrBusy] = (0, import_react19.useState)(false);
+  const [ocrIsDemo, setOcrIsDemo] = (0, import_react19.useState)(false);
+  const [ocrError, setOcrError] = (0, import_react19.useState)("");
+  const ocrHasValues = Boolean(
+    presentation?.type === "credential-ocr-card" && String(fields[presentation.nameKey]?.value || "").trim() && String(fields[presentation.idcardKey]?.value || "").trim()
+  );
+  const ocrHasError = Boolean(
+    presentation?.type === "credential-ocr-card" && (fields[presentation.nameKey]?.errMsg || fields[presentation.idcardKey]?.errMsg || presentation.expiryKey && fields[presentation.expiryKey]?.errMsg)
+  );
+  (0, import_react19.useEffect)(() => {
+    if (ocrHasError && ocrCollapsed) setOcrCollapsed(false);
+  }, [ocrHasError, ocrCollapsed]);
+  const loanQuote = presentation?.type === "loan-quote-card" ? resolveWebLoanQuoteFromFields(presentation, fields) : null;
+  const formatMoney = (n) => typeof n === "number" && Number.isFinite(n) ? `\xA5${n.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "\u2014";
+  const maskId = (raw) => {
+    const s = raw.replace(/\s+/g, "");
+    return s.length >= 10 ? `${s.slice(0, 6)}********${s.slice(-4)}` : s;
+  };
+  const handleOcrScan = async () => {
+    if (presentation?.type !== "credential-ocr-card" || !hostHandlers?.recognizeCredentialOcr || ocrBusy) {
+      return;
+    }
+    setOcrBusy(true);
+    setOcrError("");
+    try {
+      const res = await hostHandlers.recognizeCredentialOcr({
+        imagePath: "",
+        groupKey: group.key,
+        presentation
+      });
+      if (res?.name) onFieldChange?.({ key: presentation.nameKey, value: String(res.name), eventType: "ocrFill" });
+      if (res?.idcard) onFieldChange?.({ key: presentation.idcardKey, value: String(res.idcard), eventType: "ocrFill" });
+      if (presentation.expiryKey && res?.expiry !== void 0) {
+        onFieldChange?.({ key: presentation.expiryKey, value: res.expiry, eventType: "ocrFill" });
+      }
+      setOcrIsDemo(Boolean(res?.isDemo));
+      if (res?.name && res?.idcard) setOcrCollapsed(true);
+    } catch (err) {
+      setOcrError(err?.message || "\u8BC6\u522B\u5931\u8D25\uFF0C\u8BF7\u5C55\u5F00\u624B\u52A8\u586B\u5199");
+    } finally {
+      setOcrBusy(false);
+    }
+  };
   const visibleItems = items.filter((item) => {
     const f = fields[item.key];
     return typeof f?.visible === "boolean" ? f.visible : item.visible !== false;
@@ -4647,7 +4785,81 @@ function FormGroup({
             ]
           }
         ),
-        !collapsed && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+        !collapsed && presentation?.type === "credential-ocr-card" && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { marginBottom: 8 }, "data-testid": "web-ocr-card", children: ocrCollapsed && ocrHasValues ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+          "div",
+          {
+            style: {
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: "12px 14px",
+              borderRadius: 14,
+              background: "linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%)",
+              border: "1px solid rgba(37, 99, 235, 0.2)"
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { style: { fontSize: 15, color: "#0f172a" }, children: String(fields[presentation.nameKey]?.value || "") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { fontSize: 10, fontWeight: 600, color: "#15803d", background: "#dcfce7", padding: "1px 6px", borderRadius: 999 }, children: ocrIsDemo ? "\u6F14\u793A\u8BC6\u522B" : "\u5DF2\u6838\u9A8C" })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 13, color: "#334155", fontFamily: "ui-monospace, monospace" }, children: maskId(String(fields[presentation.idcardKey]?.value || "")) })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => setOcrCollapsed(false),
+                  style: { fontSize: 12.5, fontWeight: 600, color: "var(--fs-brand, #0f52ba)", padding: "4px 10px", borderRadius: 999, background: "#fff", border: "1px solid rgba(15, 82, 186, 0.25)", cursor: "pointer" },
+                  children: "\u4FEE\u6539"
+                }
+              )
+            ]
+          }
+        ) : /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 6 }, children: [
+          hostHandlers?.recognizeCredentialOcr ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+            "button",
+            {
+              type: "button",
+              onClick: handleOcrScan,
+              style: { padding: "10px 14px", borderRadius: 12, background: "var(--fs-brand-soft, #eef4ff)", border: "1px dashed var(--fs-brand, #0f52ba)", color: "var(--fs-brand, #0f52ba)", fontSize: 14, fontWeight: 600, cursor: "pointer" },
+              children: ocrBusy ? "\u8BC6\u522B\u4E2D\u2026" : presentation.title || "\u62CD\u6444 / \u4E0A\u4F20\u8EAB\u4EFD\u8BC1\u81EA\u52A8\u8BC6\u522B"
+            }
+          ) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", fontSize: 11, color: "#64748b" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: hostHandlers?.recognizeCredentialOcr ? "\u4E5F\u53EF\u76F4\u63A5\u624B\u52A8\u586B\u5199\u4E0B\u65B9\u5B57\u6BB5" : "\u8BF7\u76F4\u63A5\u624B\u52A8\u586B\u5199\u4E0B\u65B9\u8EAB\u4EFD\u8BC1\u4FE1\u606F" }),
+            ocrHasValues ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", onClick: () => setOcrCollapsed(true), style: { border: "none", background: "transparent", color: "var(--fs-brand, #0f52ba)", fontSize: 11, cursor: "pointer" }, children: "\u6536\u8D77\u540D\u7247" }) : null
+          ] }),
+          ocrError ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { fontSize: 11, color: "#dc2626" }, children: ocrError }) : null
+        ] }) }),
+        !collapsed && presentation?.type === "loan-quote-card" && loanQuote && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+          "div",
+          {
+            "data-testid": "web-loan-quote-card",
+            style: {
+              marginBottom: 8,
+              padding: "12px 14px",
+              borderRadius: 14,
+              background: "linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%)",
+              color: "#fff",
+              boxShadow: "0 4px 14px rgba(15, 23, 42, 0.14)"
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", alignItems: "flex-end", justifyContent: "space-between" }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 11, opacity: 0.82 }, children: loanQuote.method === "equal_p" ? "\u9996\u6708\u53C2\u8003\u6708\u4F9B" : loanQuote.method === "interest_only" ? "\u6BCF\u6708\u53C2\u8003\u4ED8\u606F" : "\u53C2\u8003\u6708\u4F9B" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 20, fontWeight: 700 }, children: loanQuote.ok ? formatMoney(loanQuote.monthlyPayment) : "\u2014" })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { textAlign: "right" }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 11, opacity: 0.82 }, children: "\u53C2\u8003\u603B\u5229\u606F" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: loanQuote.ok ? formatMoney(loanQuote.totalInterest) : "\u2014" })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { marginTop: 6, fontSize: 10, opacity: 0.72 }, children: loanQuote.disclaimer || WEB_LOAN_QUOTE_DISCLAIMER })
+            ]
+          }
+        ),
+        !collapsed && !(presentation?.type === "credential-ocr-card" && ocrCollapsed && ocrHasValues) && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
           "div",
           {
             style: {
@@ -4685,7 +4897,7 @@ function FormGroup({
   );
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/FormRender.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/FormRender.tsx
 var import_jsx_runtime17 = require("react/jsx-runtime");
 function FormRender({
   schema,
@@ -5032,7 +5244,7 @@ function useFormRender() {
   return { fields, onFieldChange, setFieldState };
 }
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/components/PrismForm.tsx
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/components/PrismForm.tsx
 var import_jsx_runtime18 = require("react/jsx-runtime");
 function createMemoryStorage() {
   const mem = /* @__PURE__ */ new Map();
@@ -5311,5 +5523,5 @@ var PrismForm = (0, import_react21.forwardRef)(function PrismForm2({
 });
 var PrismForm_default = PrismForm;
 
-// output/oss-release/agentprismform-renderers-2.8.0/packages/render-web/src/index.ts
+// output/oss-release/agentprismform-renderers-2.10.0/packages/render-web/src/index.ts
 var import_render6 = require("@agentprismform/render");

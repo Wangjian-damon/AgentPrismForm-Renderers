@@ -16,40 +16,24 @@ Component({
     effectiveErrMsg: '',
   },
   observers: {
-    'item.type': function (t) {
-      if (t) this._setTypeFlags(t)
-    },
-    'labelAlign, labelWidth, item.labelPosition, item.type': function () {
-      this._syncLayout()
-    },
-    'field.errMsg, field.value, item': function () {
-      this._syncEffectiveError()
+    'item, field, labelAlign, labelWidth': function () {
+      this._syncAll()
     },
   },
   lifetimes: {
     attached: function () {
-      var t = this.properties.item.type
-      if (t) this._setTypeFlags(t)
-      this._syncLayout()
-      this._syncEffectiveError()
+      if (!this._syncedOnce) this._syncAll()
     },
   },
   methods: {
-    _syncEffectiveError: function () {
-      var field = this.properties.field || {}
-      if (field.errMsg) {
-        this.setData({ effectiveErrMsg: String(field.errMsg) })
-        return
-      }
-      var chk = validators.runFieldAlgorithmCheck(this.properties.item, field.value)
-      this.setData({ effectiveErrMsg: !chk.valid ? (chk.reason || '') : '' })
-    },
-    _syncLayout: function () {
+    _syncAll: function () {
+      this._syncedOnce = true
       var item = this.properties.item || {}
       var raw = item.raw || item
+      var field = this.properties.field || {}
+      var t = item.type || ''
       var itemPos = raw.labelPosition || item.labelPosition
       var formAlign = this.properties.labelAlign || 'left'
-      var t = item.type || ''
       var autoTop = t === 'textarea' || t === 'imageUpload' || t === 'fileUpload' || t === 'radioGroup' || t === 'checkboxGroup' || t === 'dateRange' || t === 'list' || t === 'agreement'
       var isTop = itemPos === 'top'
         ? true
@@ -58,26 +42,58 @@ Component({
           : formAlign === 'top' || autoTop
       var w = raw.labelWidth || item.labelWidth || this.properties.labelWidth || '96px'
       var widthCss = typeof w === 'number' ? w + 'px' : String(w)
-      this.setData({
+      var effectiveErrMsg = ''
+      if (field.errMsg) {
+        effectiveErrMsg = String(field.errMsg)
+      } else {
+        var chk = validators.runFieldAlgorithmCheck(item, field.value)
+        effectiveErrMsg = !chk.valid ? (chk.reason || '') : ''
+      }
+      var next = {
         isTopLayout: isTop,
         layoutClass: isTop ? 'form-item--top' : (formAlign === 'right' ? 'form-item--right' : 'form-item--left'),
         labelWidthCss: widthCss,
-      })
+        effectiveErrMsg: effectiveErrMsg,
+      }
+      if (t) {
+        Object.assign(next, {
+          isInput: ['input', 'textarea', 'number', 'idcard', 'phone', 'bankCard', 'custom'].indexOf(t) !== -1,
+          isSelect: t === 'select',
+          isCascader: t === 'cascader',
+          isAddress: t === 'address' || t === 'address5' || t === 'addressPinyin',
+          isDate: t === 'date' || t === 'dateRange',
+          isVerifyCode: t === 'verifyCode',
+          isImageUpload: t === 'imageUpload',
+          isSlider: t === 'slider',
+          isUniversal: ['switch', 'radioGroup', 'checkboxGroup', 'stepper', 'rate', 'fileUpload'].indexOf(t) !== -1,
+          isTask: Boolean(
+            t === 'task' ||
+            t === 'signature' ||
+            (item.raw && item.raw.props && item.raw.props.taskType) ||
+            (item.raw && item.raw.props && item.raw.props.taskCategory)
+          ),
+        })
+      }
+      var patch = {}
+      var hasDiff = false
+      var keys = Object.keys(next)
+      for (var i = 0; i < keys.length; i += 1) {
+        var k = keys[i]
+        if (this.data[k] !== next[k]) {
+          patch[k] = next[k]
+          hasDiff = true
+        }
+      }
+      if (hasDiff) this.setData(patch)
     },
-    _setTypeFlags: function (t) {
-      this.setData({
-        isInput: ['input','textarea','number','idcard','phone','bankCard','custom'].indexOf(t) !== -1,
-        isSelect: t === 'select',
-        isCascader: t === 'cascader',
-        isAddress: t === 'address' || t === 'address5' || t === 'addressPinyin',
-        isSearch: t === 'search',
-        isDate: t === 'date' || t === 'dateRange',
-        isVerifyCode: t === 'verifyCode',
-        isImageUpload: t === 'imageUpload',
-        isSlider: t === 'slider',
-        isUniversal: ['switch', 'radioGroup', 'checkboxGroup', 'stepper', 'rate', 'fileUpload'].indexOf(t) !== -1,
-        isTask: t === 'task' || t === 'signature' || (this.properties.item.raw && this.properties.item.raw.props && this.properties.item.raw.props.taskType) || (this.properties.item.raw && this.properties.item.raw.props && this.properties.item.raw.props.taskCategory),
-      })
+    _syncEffectiveError: function () {
+      this._syncAll()
+    },
+    _syncLayout: function () {
+      this._syncAll()
+    },
+    _setTypeFlags: function () {
+      this._syncAll()
     },
     onControlChange: function (e) {
       var detail = e.detail || {}

@@ -2,10 +2,11 @@
 .ctrl-select { position: relative; }
 .trigger {
   display: flex; align-items: center; justify-content: space-between;
+  min-height: 36px;
   font-size: 13px; color: #333; line-height: 20px;
 }
-.disabled { color: #999; }
-.placeholder { color: #bfbfbf; }
+.disabled { color: #64748b; }
+.placeholder { color: #64748b; }
 
 /* ===== 遮罩 ===== */
 .overlay {

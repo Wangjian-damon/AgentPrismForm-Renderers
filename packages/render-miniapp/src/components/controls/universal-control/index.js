@@ -24,6 +24,21 @@ function normalizeOptions(item) {
   })
 }
 
+function toStringArray(v, isMulti) {
+  if (Array.isArray(v)) return v.map(String)
+  if (typeof v === 'string' && v) return isMulti ? v.split(',').filter(Boolean) : [v]
+  if (v && typeof v === 'object') {
+    var keys = Object.keys(v).filter(function (k) { return /^\d+$/.test(k) })
+    if (keys.length > 0) {
+      keys.sort(function (a, b) { return Number(a) - Number(b) })
+      return keys.map(function (k) { return String(v[k]) })
+    }
+    return []
+  }
+  if (v != null && v !== '') return [String(v)]
+  return []
+}
+
 function normalizeFiles(v) {
   if (!Array.isArray(v)) return []
   return v
@@ -100,13 +115,7 @@ Component({
 
       if (t === 'radioGroup' || t === 'checkboxGroup') {
         var isMulti = t === 'checkboxGroup'
-        var selectedList = Array.isArray(v)
-          ? v.map(String)
-          : typeof v === 'string' && v
-            ? (isMulti ? v.split(',').filter(Boolean) : [v])
-            : v != null && v !== ''
-              ? [String(v)]
-              : []
+        var selectedList = toStringArray(v, isMulti)
         var opts = normalizeOptions(item).map(function (o) {
           return {
             code: o.code,
@@ -191,9 +200,7 @@ Component({
         return
       }
 
-      var cur = Array.isArray(this.properties.field.value)
-        ? this.properties.field.value.map(String)
-        : []
+      var cur = toStringArray(this.properties.field.value, true)
       var idx = cur.indexOf(code)
       var next
       if (idx !== -1) {

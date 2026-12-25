@@ -1,6 +1,6 @@
-.ctrl-address { position: relative; display: flex; align-items: center; min-height: 20px; }
-.disabled { color: #999; }
-.placeholder { color: #bfbfbf; }
+.ctrl-address { position: relative; display: flex; align-items: center; min-height: 36px; }
+.disabled { color: #64748b; }
+.placeholder { color: #64748b; }
 
 .mask { position: fixed; inset: 0; z-index: 9000; background: rgba(0,0,0,0.5); }
 .panel {

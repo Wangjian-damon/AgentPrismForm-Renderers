@@ -27,6 +27,8 @@ export interface ResolvedFormGroup {
   key: string
   title?: string
   items: ResolvedFormItem[]
+  /** 可选复合语义卡片声明（由渲染扩展包解释，不修改 FormSchema 核心类型） */
+  presentation?: unknown
 }
 
 // ═══════════════════════════════════════════════════════════════

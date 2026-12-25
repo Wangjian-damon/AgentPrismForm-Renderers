@@ -13,6 +13,8 @@ Component({
     },
     busyLabel: { type: String, value: '' },
     isEnriching: { type: Boolean, value: false },
+    /** 嵌入外部带顶部栏页面时设为 true，改为 height: 100% 避免与外部顶栏叠出双滚动 */
+    embedded: { type: Boolean, value: false },
   },
 
   data: {

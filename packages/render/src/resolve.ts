@@ -57,11 +57,17 @@ export function resolveSchema(
   options?: ResolveOptions,
 ): ResolvedFormGroup[] {
   const filter = options?.excludeTaskAndAgreement !== false
-  return schema.groups.map((group: FormGroup) => ({
-    key: group.key,
-    title: group.title,
-    items: group.items
-      .filter((item: FormItem) => !filter || !shouldExclude(item))
-      .map((item: FormItem) => resolveItemConfig(item, fieldStates?.[item.key])),
-  }))
+  return schema.groups.map((group: FormGroup) => {
+    const resolved: ResolvedFormGroup = {
+      key: group.key,
+      title: group.title,
+      items: group.items
+        .filter((item: FormItem) => !filter || !shouldExclude(item))
+        .map((item: FormItem) => resolveItemConfig(item, fieldStates?.[item.key])),
+    }
+    if ((group as any).presentation !== undefined) {
+      resolved.presentation = (group as any).presentation
+    }
+    return resolved
+  })
 }

@@ -1,6 +1,6 @@
 {
   "name": "@agentprismform/render-vue",
-  "version": "2.8.0",
+  "version": "2.10.0",
   "description": "[Official Renderer · Vue 3] One-package Vue 3 <PrismForm> renderer (auto-selected by @agentprismform/agent-plugin for Vue 3 repos)",
   "main": "dist/index.cjs",
   "module": "dist/index.mjs",
@@ -31,10 +31,10 @@
     "url": "https://github.com/Wangjian-damon/AgentPrismForm-Renderers/issues"
   },
   "dependencies": {
-    "@agentprismform/core": "^2.8.0",
-    "@agentprismform/render": "^2.8.0",
-    "@agentprismform/render-task": "^2.8.0",
-    "@agentprismform/render-ui": "^2.8.0"
+    "@agentprismform/core": "^2.10.0",
+    "@agentprismform/render": "^2.10.0",
+    "@agentprismform/render-task": "^2.10.0",
+    "@agentprismform/render-ui": "^2.10.0"
   },
   "peerDependencies": {
     "vue": "^3.3.0"

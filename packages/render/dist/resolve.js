@@ -41,11 +41,17 @@ function resolveItemConfig(item, fieldState) {
  */
 function resolveSchema(schema, fieldStates, options) {
     const filter = options?.excludeTaskAndAgreement !== false;
-    return schema.groups.map((group) => ({
-        key: group.key,
-        title: group.title,
-        items: group.items
-            .filter((item) => !filter || !shouldExclude(item))
-            .map((item) => resolveItemConfig(item, fieldStates?.[item.key])),
-    }));
+    return schema.groups.map((group) => {
+        const resolved = {
+            key: group.key,
+            title: group.title,
+            items: group.items
+                .filter((item) => !filter || !shouldExclude(item))
+                .map((item) => resolveItemConfig(item, fieldStates?.[item.key])),
+        };
+        if (group.presentation !== undefined) {
+            resolved.presentation = group.presentation;
+        }
+        return resolved;
+    });
 }

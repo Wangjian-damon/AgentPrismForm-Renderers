@@ -1,4 +1,15 @@
-<view class="form-render" data-label-align="{{labelAlign}}">
+<view
+  class="form-render {{modernSkin ? 'form-render--modern form-render--skin-' + modernSkin : ''}}"
+  data-label-align="{{labelAlign}}"
+  data-modern-skin="{{modernSkin}}"
+>
+  <view
+    wx:if="{{showTrustBar || modernSkin === 'bank-navy' || modernSkin === 'bank-card'}}"
+    class="form-render__trust-bar"
+  >
+    <text class="form-render__trust-dot">●</text>
+    <text class="form-render__trust-text">银行级传输加密保护 · 仅用于本次业务核验</text>
+  </view>
   <view
     wx:if="{{title}}"
     class="form-render__header {{labelAlign === 'top' ? 'form-render__header--top' : 'form-render__header--left'}}"
@@ -9,13 +20,17 @@
   <form-group
     wx:for="{{groups}}"
     wx:key="key"
+    class="fr-group"
     group="{{item}}"
     fields="{{fields}}"
     formCore="{{formCore}}"
     useTdShell="{{useTdShell}}"
+    modernSkin="{{modernSkin}}"
+    collapsible="{{collapsible}}"
     labelAlign="{{labelAlign}}"
     labelWidth="{{labelWidth}}"
     bind:change="onFieldChange"
+    bind:telemetry="onTelemetry"
     bind:linkageSearch="onLinkageSearch"
   />
   <slot name="footer" />

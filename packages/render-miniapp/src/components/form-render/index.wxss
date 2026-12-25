@@ -3,8 +3,85 @@
   padding: 8px 0 12px;
   box-sizing: border-box;
 }
+.form-render--modern {
+  border-radius: 12px;
+  padding: 10px 0 14px;
+}
+.form-render--skin-fin-minimal {
+  background: #F5F6FA;
+  --td-brand-color: #0F52BA;
+  --td-brand-color-light: rgba(15, 82, 186, 0.09);
+  --td-bg-color-container: #FFFFFF;
+  --td-component-stroke: rgba(15, 23, 42, 0.07);
+  --td-text-color-primary: #0F172A;
+  --td-text-color-secondary: #475569;
+  --td-text-color-placeholder: #94A3B8;
+  --td-error-color: #DC2626;
+}
+.form-render--skin-warm-paper {
+  background: #F7F6F2;
+  --td-brand-color: #181613;
+  --td-brand-color-light: rgba(24, 22, 19, 0.07);
+  --td-bg-color-container: #FFFFFF;
+  --td-component-stroke: #ECE7DC;
+  --td-text-color-primary: #181613;
+  --td-text-color-secondary: #57534E;
+  --td-text-color-placeholder: #A8A29E;
+  --td-error-color: #DC2626;
+}
+.form-render--skin-bank-navy {
+  background: #F2F5FA;
+  --td-brand-color: #163B72;
+  --td-brand-color-light: rgba(22, 59, 114, 0.09);
+  --td-bg-color-container: #FFFFFF;
+  --td-component-stroke: #E6EDF6;
+  --td-text-color-primary: #0F1F38;
+  --td-text-color-secondary: #334866;
+  --td-text-color-placeholder: #64748B;
+  --td-error-color: #C02626;
+}
+.form-render--skin-clean-outline {
+  background: #F8FAFC;
+  --td-brand-color: #2563EB;
+  --td-brand-color-light: rgba(37, 99, 235, 0.08);
+  --td-bg-color-container: #FFFFFF;
+  --td-component-stroke: #E2E8F0;
+  --td-text-color-primary: #09090B;
+  --td-text-color-secondary: #3F3F46;
+  --td-text-color-placeholder: #A1A1AA;
+  --td-error-color: #DC2626;
+}
+.form-render--skin-bank-card {
+  background: #F4F5F7;
+  --td-brand-color: #1677FF;
+  --td-brand-color-light: rgba(22, 119, 255, 0.09);
+  --td-bg-color-container: #FFFFFF;
+  --td-component-stroke: #F0F1F3;
+  --td-text-color-primary: #111827;
+  --td-text-color-secondary: #4B5563;
+  --td-text-color-placeholder: #9CA3AF;
+  --td-error-color: #C83A32;
+}
+.form-render__trust-bar {
+  margin: 0 12px 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(22, 59, 114, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.form-render__trust-dot {
+  font-size: 11px;
+  color: #047857;
+}
+.form-render__trust-text {
+  font-size: 11px;
+  color: #334866;
+  letter-spacing: 0.2px;
+}
 .form-render__header {
-  padding: 16px 16px 4px;
+  padding: 12px 14px 4px;
   display: flex;
 }
 .form-render__header--left {
@@ -19,13 +96,46 @@
   gap: 4px;
 }
 .form-render__title {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 26px;
+  line-height: 22px;
   color: var(--td-text-color-primary, rgba(0, 0, 0, 0.9));
 }
 .form-render__desc {
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 12px;
+  line-height: 18px;
   color: var(--td-text-color-secondary, rgba(0, 0, 0, 0.6));
+}
+
+@media (prefers-color-scheme: dark) {
+  .form-render,
+  .form-render--modern,
+  .form-render--skin-fin-minimal,
+  .form-render--skin-warm-paper,
+  .form-render--skin-bank-navy,
+  .form-render--skin-clean-outline,
+  .form-render--skin-bank-card {
+    background: #0b1220;
+    --td-bg-color-page: #0b1220;
+    --td-bg-color-container: #151f32;
+    --td-component-stroke: #2a3952;
+    --td-text-color-primary: #f1f5f9;
+    --td-text-color-secondary: #cbd5e1;
+    --td-text-color-placeholder: #94a3b8;
+    --td-brand-color: #60a5fa;
+    --td-brand-color-light: rgba(96, 165, 250, 0.16);
+    --td-error-color: #f87171;
+  }
+
+  .form-render__trust-bar {
+    background: rgba(96, 165, 250, 0.12);
+  }
+
+  .form-render__trust-text {
+    color: #cbd5e1;
+  }
+
+  .form-render__trust-dot {
+    color: #34d399;
+  }
 }
